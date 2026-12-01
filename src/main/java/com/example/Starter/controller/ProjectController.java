@@ -3,6 +3,7 @@ package com.example.Starter.controller;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -27,38 +28,60 @@ public class ProjectController{
         this.projectService = projectService;
     }
 
-    @GetMapping 
-    public  ResponseEntity<List<Project>> getProjects(){
-        return projectService.getAllProjects();
+    @PostMapping 
+    public ResponseEntity<Project> createProject(@RequestBody Project project){
+        Project newProject = projectService.createProject(project);
+        if (newProject == null){
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(project);
     }
 
     @GetMapping("/{id}") 
     public ResponseEntity<Project> getProject(@PathVariable Long id){
-        return projectService.getProjectById(id);
-    }
-
-    @GetMapping ("/search")
-    public ResponseEntity<List<Project>> getProjectsBySkill(@RequestParam String skill){
-        return projectService.getProjectsBySkill(skill);
+        Project project = projectService.getProjectById(id);
+        if (project == null){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        return ResponseEntity.ok(project);
     }
 
     @GetMapping ("/developers/{id}")
     public ResponseEntity<List<Project>> getProjectByDeveloper(@PathVariable Long id){
-        
+        List<Project> projects = projectService.getAllProjectsForDeveloper(id);
+        if (projects == null || projects.isEmpty()){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        return ResponseEntity.ok(projects);
+    }
+
+    @GetMapping 
+    public  ResponseEntity<List<Project>> getProjects(){
+        return ResponseEntity.ok(projectService.getAllProjects());
     }
     
-    @PostMapping 
-    public ResponseEntity<Project> createProject(@RequestBody Project project){
-        
+    @GetMapping ("/search")
+    public ResponseEntity<List<Project>> getProjectsBySkill(@RequestParam String skill){
+        List<Project> projects = projectService.getProjectsBySkill(skill);
+        if (projects == null || projects.isEmpty()){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        return ResponseEntity.ok(projects);
     }
 
     @PutMapping ("/{id}")
     public ResponseEntity<Project> replaceProject(@PathVariable Long id, @RequestBody Project project){
+        Project newProject = projectService.replaceProject(id, project);
+        if (newProject == null){
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+        return ResponseEntity.ok().body(newProject);
         
     }
 
     @PatchMapping ("/{id}")
     public ResponseEntity<Project> updateProject(@PathVariable Long id, @RequestBody Map<String, Object> updatedProject){
+        Project project = projectService.updateProject(id, updateProject())
         
     }
 

@@ -10,12 +10,25 @@ import com.example.Starter.model.Project;
 import com.example.Starter.service.ProjectService;
 
 public class ProjectServiceImpl implements ProjectService{
+
+    
     private final Map<Long, Project> projectStore = new ConcurrentHashMap<>();
     private  final AtomicLong counter = new AtomicLong(1);
 
     @Override 
     public List<Project> getAllProjects(){
         return new ArrayList<>(projectStore.values());
+    }
+
+    @Override 
+    public List<Project> getAllProjectsForDeveloper(Long ownerId){
+        List<Project> projectsOfOwner = new ArrayList<>();
+        for (Project project : projectStore.values()){
+            if (project.getOwnerId() == ownerId){
+                projectsOfOwner.add(project);
+            }
+        }
+        return  projectsOfOwner;
     }
 
     @Override 
@@ -38,18 +51,18 @@ public class ProjectServiceImpl implements ProjectService{
     }
 
     @Override 
-    public List<Project> getAllProjectsForDeveloper(Long ownerId){
-        List<Project> projectsOfOwner = new ArrayList<>();
-        for (Project project : projectStore.values()){
-            if (project.getOwnerId() == ownerId){
-                projectsOfOwner.add(project);
-            }
-        }
-        return  projectsOfOwner;
+    public Project updateProject(Long projectId, Project project){
+        
     }
 
     @Override 
-    public Project updateProject(Long projectId){
+    public Project createProject(Project newProject){
         
     }
+
+    @Override 
+    public Project replaceProject(Long id, Project project){
+            
+    }
+    
 }

@@ -14,8 +14,10 @@ public interface ProjectService {
 
     public List<Project> getAllProjectsForDeveloper(Long ownerId);
 
-    public Project updateProject(Long projectId);
+    public Project updateProject(Long id, Project updatedProject);
 
     public Project createProject(Project newProject);
+
+    public Project replaceProject(Long id, Project newProject);
 	
 }
