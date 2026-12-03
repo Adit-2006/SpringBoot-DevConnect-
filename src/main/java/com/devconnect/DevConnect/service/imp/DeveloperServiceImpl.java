@@ -1,7 +1,7 @@
-package com.example.Starter.service.imp;
+package com.devconnect.DevConnect.service.imp;
 
-import com.example.Starter.model.Developer;
-import com.example.Starter.service.DeveloperService;
+import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.service.DeveloperService;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
@@ -42,7 +42,7 @@ public class DeveloperServiceImpl implements DeveloperService {
         List<Developer> developersWithSkill = new ArrayList<>();
 
         for(Developer developer : developerStore.values()) {
-            if(developer.getSkills().contains(skill)) {
+            if(developer.getSkills() != null && developer.getSkills().contains(skill)) {
                 developersWithSkill.add(developer);
             }
         }
@@ -66,6 +66,32 @@ public class DeveloperServiceImpl implements DeveloperService {
 
 
         return newDeveloper;
+    }
+
+    @Override
+    public Developer getDeveloperByEmail(String email) {
+        if (email == null) {
+            return null;
+        }
+        for (Developer developer : developerStore.values()) {
+            if (email.equalsIgnoreCase(developer.getEmail())) {
+                return developer;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public Developer getDeveloperByPhone(String phoneNo) {
+        if (phoneNo == null) {
+            return null;
+        }
+        for (Developer developer : developerStore.values()) {
+            if (phoneNo.equals(developer.getPhoneNum())) {
+                return developer;
+            }
+        }
+        return null;
     }
 
 }

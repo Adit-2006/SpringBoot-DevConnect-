@@ -1,7 +1,6 @@
-package com.example.Starter.controller;
+package com.devconnect.DevConnect.controller;
 
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,8 +14,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.Starter.model.Project;
-import com.example.Starter.service.ProjectService;
+import com.devconnect.DevConnect.model.Project;
+import com.devconnect.DevConnect.service.ProjectService;
 
 @RequestMapping("/api/v1/projects")
 @RestController
@@ -34,7 +33,7 @@ public class ProjectController{
         if (newProject == null){
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
-        return ResponseEntity.status(HttpStatus.CREATED).body(project);
+        return ResponseEntity.status(HttpStatus.CREATED).body(newProject);
     }
 
     @GetMapping("/{id}") 
@@ -73,16 +72,19 @@ public class ProjectController{
     public ResponseEntity<Project> replaceProject(@PathVariable Long id, @RequestBody Project project){
         Project newProject = projectService.replaceProject(id, project);
         if (newProject == null){
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
         return ResponseEntity.ok().body(newProject);
         
     }
 
     @PatchMapping ("/{id}")
-    public ResponseEntity<Project> updateProject(@PathVariable Long id, @RequestBody Map<String, Object> updatedProject){
-        Project project = projectService.updateProject(id, updateProject())
-        
+    public ResponseEntity<Project> updateProject(@PathVariable Long id, @RequestBody Project updatedProject){
+        Project project = projectService.updateProject(id, updatedProject);
+        if (project == null){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        return ResponseEntity.ok(project);
     }
 
     

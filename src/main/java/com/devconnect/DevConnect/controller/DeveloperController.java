@@ -1,4 +1,4 @@
-package com.example.Starter.controller;
+package com.devconnect.DevConnect.controller;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -15,8 +15,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.Starter.model.Developer;
-import com.example.Starter.service.DeveloperService;
+import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.service.DeveloperService;
 
 
 @RequestMapping("/api/v1/developers")

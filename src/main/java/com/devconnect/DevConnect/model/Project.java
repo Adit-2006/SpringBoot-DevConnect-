@@ -1,4 +1,4 @@
-package com.example.Starter.model;
+package com.devconnect.DevConnect.model;
 
 import java.time.LocalDateTime;
 import java.util.List;

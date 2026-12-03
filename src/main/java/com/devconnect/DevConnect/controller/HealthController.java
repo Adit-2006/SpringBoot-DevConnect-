@@ -1,4 +1,4 @@
-package com.example.Starter.controller;
+package com.devconnect.DevConnect.controller;
 
 import java.util.Map;
 

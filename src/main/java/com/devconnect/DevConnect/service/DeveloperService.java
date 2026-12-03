@@ -1,6 +1,6 @@
-package com.example.Starter.service;
+package com.devconnect.DevConnect.service;
 
-import com.example.Starter.model.Developer;
+import com.devconnect.DevConnect.model.Developer;
 
 import java.util.List;
 

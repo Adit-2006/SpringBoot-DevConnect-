@@ -1,8 +1,8 @@
-package com.example.Starter.service;
+package com.devconnect.DevConnect.service;
 
 import java.util.List;
 
-import com.example.Starter.model.Project;
+import com.devconnect.DevConnect.model.Project;
 
 public interface ProjectService {
 

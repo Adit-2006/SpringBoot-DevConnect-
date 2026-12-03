@@ -1,4 +1,4 @@
-package com.example.Starter.model;
+package com.devconnect.DevConnect.model;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -44,6 +44,14 @@ public class Developer {
     
         public void setEmail(String email) {
             this.email = email;
+        }
+
+        public String getPhoneNum() {
+            return phoneNum;
+        }
+
+        public void setPhoneNum(String phoneNum) {
+            this.phoneNum = phoneNum;
         }
     
         public String getBio() {
