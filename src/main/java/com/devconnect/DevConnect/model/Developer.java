@@ -4,22 +4,29 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.cglib.core.Local;
+import org.hibernate.annotations.Audited.Table;
+import org.springframework.data.annotation.Id;
 
-import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
-import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
-import jakarta.persistence.ForeignKey;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 
 @Entity 
+@Table (name = "developers")
 public class Developer {
-    
+
+    @Id 
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @Column (name = "developer_id",insertable = false)
     private Long id;
+    
     private String name;
     private String email;
 
@@ -29,12 +36,12 @@ public class Developer {
     @Column (name = "phone", nullable = false, unique = true)
     private String phoneNum;
 
-    @ElementCollection (fetch = FetchType.LAZY)
-    @CollectionTable (name = "developer_skills",
-                      joinColumns = @JoinColumn (name = "id", referencedColumnName = "developer_id"),
-                      foreignKey = @ForeignKey (name = "developer_skills_developer_fk")
+    @ManyToMany (fetch = FetchType.LAZY)
+    @JoinTable (name = "developer_skills",
+        joinColumns = @JoinColumn (name = "developer_id"),
+        inverseJoinColumns = @JoinColumn (name = "skill_id")
     )
-    private List<String> skills;
+    private List<Skill> skills;
 
     @Column (name = "linkedin_url")
     private String linkedInURL;
@@ -105,25 +112,25 @@ public class Developer {
             this.bio = bio;
         }
     
-        public List<String> getSkills() {
+        public List<Skill> getSkills() {
             return skills;
         }
     
         // Is this method safe?
-        public void setSkills(List<String> skills) {
+        public void setSkills(List<Skill> skills) {
             if (skills == null) {
                 this.skills = skills;
             }
         }
     
-        public void addSkill(String skill) {
+        public void addSkill(Skill skill) {
             if (skills == null) {
                 skills = new ArrayList<>();
             }
             this.skills.add(skill);
         }
     
-        public void addSkills(List<String> skills) {
+        public void addSkills(List<Skill> skills) {
             if (skills == null) {
                 this.skills = skills;
             } else {

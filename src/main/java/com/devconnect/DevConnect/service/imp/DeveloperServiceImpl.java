@@ -1,13 +1,14 @@
 package com.devconnect.DevConnect.service.imp;
 
 import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.repository.DeveloperRepository;
 import com.devconnect.DevConnect.service.DeveloperService;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -20,20 +21,20 @@ public class DeveloperServiceImpl implements DeveloperService {
     // WARNING: All data is lost when the server restarts!
     private final Map<Long, Developer> developerStore = new ConcurrentHashMap<>();
     private final AtomicLong counter = new AtomicLong(1);
+    private final DeveloperRepository developerRepository;
 
-    @Override
-    public List<Developer> getAllDevelopers() {
-        return new ArrayList<>(developerStore.values());
+    public DeveloperServiceImpl (DeveloperRepository developerRepository){
+        this.developerRepository = developerRepository;
     }
 
     @Override
-    public Developer getDeveloperById(Long developerId) {
-        if (!developerStore.containsKey(developerId)) {
-            return null;
-        }
+    public List<Developer> getAllDevelopers() {
+        return developerRepository.findAll();
+    }
 
-        return developerStore.get(developerId);
-
+    @Override
+    public Optional<Developer> getDeveloperById(Long developerId) {
+        return developerRepository.findById(developerId);
     }
 
     @Override
