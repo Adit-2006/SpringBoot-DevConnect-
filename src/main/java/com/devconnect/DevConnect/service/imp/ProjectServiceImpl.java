@@ -11,6 +11,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.stereotype.Service;
 
 import com.devconnect.DevConnect.model.Project;
+import com.devconnect.DevConnect.model.Skill;
 import com.devconnect.DevConnect.service.ProjectService;
 
 @Service
@@ -45,10 +46,10 @@ public class ProjectServiceImpl implements ProjectService{
     }
 
     @Override 
-    public List<Project> getProjectsBySkill(String skill){
+    public List<Project> getProjectsBySkill(Skill techStack){
         List<Project> projectsWithSkill = new ArrayList<>();
         for (Project project : projectStore.values()){
-            if (project.getSkills() != null && project.getSkills().contains(skill)){
+            if (project.getSkills() != null && project.getSkills().contains(techStack)){
                 projectsWithSkill.add(project);
             }
         }

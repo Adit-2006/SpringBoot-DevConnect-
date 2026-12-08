@@ -3,6 +3,7 @@ package com.devconnect.DevConnect.service;
 import java.util.List;
 
 import com.devconnect.DevConnect.model.Project;
+import com.devconnect.DevConnect.model.Skill;
 
 public interface ProjectService {
 
@@ -10,7 +11,7 @@ public interface ProjectService {
 
     public Project getProjectById(Long projectId);
 
-    public List<Project> getProjectsBySkill(String skill);
+    public List<Project> getProjectsBySkill(Skill techStack);
 
     public List<Project> getAllProjectsForDeveloper(Long ownerId);
 

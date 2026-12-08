@@ -7,13 +7,18 @@ import org.springframework.data.annotation.Id;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 
 @Entity
 @Table (name = "skills", uniqueConstraints = @UniqueConstraint (columnNames = "name", name = "uk_skills_name"))
 public class Skill {
-
-    @Id 
+	@Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -25,16 +30,13 @@ public class Skill {
 
     @ManyToMany (mappedBy = "skills")
     @JsonIgnore 
-    private List<Developer> deevlopers = new ArrayList<>();
+    private List<Developer> devlopers = new ArrayList<>();
 
-    public Skill(){}
-
-    public Skill(String name, String category){
-        this.name = name;
-        this.category = category;
-    }
+    @ManyToMany(mappedBy = "techStack")
+    @JsonIgnore
+    private final List<Project> projects = new ArrayList<>();
     
-	public Long getId() {
+    public Long getId() {
 		return id;
 	}
 
@@ -56,8 +58,17 @@ public class Skill {
 
 	public void setCategory(String category) {
 		this.category = category;
-	};
+	}
 
-    
-	
+	public List<Developer> getDevlopers() {
+		return devlopers;
+	}
+
+	public void setDevlopers(List<Developer> devlopers) {
+		this.devlopers = devlopers;
+	}
+
+	public List<Project> getProjects() {
+		return projects;
+	}
 }
