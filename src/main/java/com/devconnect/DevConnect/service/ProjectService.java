@@ -13,7 +13,7 @@ public interface ProjectService {
 
     public List<Project> getProjectsBySkill(Skill techStack);
 
-    public List<Project> getAllProjectsForDeveloper(Long ownerId);
+    public List<Project> getAllProjectsByDeveloperId(Long ownerId);
 
     public Project updateProject(Long id, Project updatedProject);
 

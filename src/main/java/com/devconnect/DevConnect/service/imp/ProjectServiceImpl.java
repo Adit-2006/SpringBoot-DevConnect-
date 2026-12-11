@@ -27,7 +27,7 @@ public class ProjectServiceImpl implements ProjectService{
     }
 
     @Override 
-    public List<Project> getAllProjectsForDeveloper(Long ownerId){
+    public List<Project> getAllProjectsByDeveloperId(Long ownerId){
         List<Project> projectsOfOwner = new ArrayList<>();
         for (Project project : projectStore.values()){
             if (Objects.equals(project.getOwnerId(), ownerId)){

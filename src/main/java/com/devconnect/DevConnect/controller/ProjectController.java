@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.devconnect.DevConnect.model.Project;
+import com.devconnect.DevConnect.model.Skill;
 import com.devconnect.DevConnect.service.ProjectService;
 
 @RequestMapping("/api/v1/projects")
@@ -47,7 +48,7 @@ public class ProjectController{
 
     @GetMapping ("/developers/{id}")
     public ResponseEntity<List<Project>> getProjectByDeveloper(@PathVariable Long id){
-        List<Project> projects = projectService.getAllProjectsForDeveloper(id);
+        List<Project> projects = projectService.getAllProjectsByDeveloperId(id);
         if (projects == null || projects.isEmpty()){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
@@ -60,7 +61,7 @@ public class ProjectController{
     }
     
     @GetMapping ("/search")
-    public ResponseEntity<List<Project>> getProjectsBySkill(@RequestParam String skill){
+    public ResponseEntity<List<Project>> getProjectsBySkill(@RequestParam Skill skill){
         List<Project> projects = projectService.getProjectsBySkill(skill);
         if (projects == null || projects.isEmpty()){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();

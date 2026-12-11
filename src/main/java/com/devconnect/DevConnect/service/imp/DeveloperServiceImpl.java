@@ -1,6 +1,9 @@
 package com.devconnect.DevConnect.service.imp;
 
+import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.DeveloperResponse;
 import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.model.Skill;
 import com.devconnect.DevConnect.repository.DeveloperRepository;
 import com.devconnect.DevConnect.service.DeveloperService;
 import org.springframework.stereotype.Service;
@@ -38,36 +41,22 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public List<Developer> getDevelopersBySkill(String skill) {
-
-        List<Developer> developersWithSkill = new ArrayList<>();
-
-        for(Developer developer : developerStore.values()) {
-            if(developer.getSkills() != null && developer.getSkills().contains(skill)) {
-                developersWithSkill.add(developer);
-            }
-        }
-        return developersWithSkill;
-
+    public List<Developer> getDevelopersBySkill(Skill techStack) {
+        return  developerRepository.getDeveloperBySkill(techStack);
     }
 
     @Override
-    public Developer createDeveloper(Developer newDeveloper) {
-        
-        
-        newDeveloper.setId(counter.getAndIncrement());
-        if(newDeveloper.getId() > 3) {
-            newDeveloper.addSkill("React");
-            newDeveloper.addSkill("Java");
+    public DeveloperResponse createDeveloper(
+                CreateDeveloperRequestDTO createDeveloperRequestDTO) {
+            
+                if(developerRepository.existsByEmailOrPhoneNumber(createDeveloperRequestDTO.getEmail(),
+                    createDeveloperRequestDTO.getPhoneNumber()) {
+                    return null;
+                }
+                
+    
+            return developerRepository.save(newDeveloper);
         }
-        newDeveloper.addSkill("JavaScript");
-        newDeveloper.addSkill("Python");
-        newDeveloper.addSkill("Numpy");
-        developerStore.put(newDeveloper.getId(), newDeveloper);
-
-
-        return newDeveloper;
-    }
 
     @Override
     public Developer getDeveloperByEmail(String email) {
