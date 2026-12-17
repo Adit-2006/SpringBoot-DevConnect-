@@ -6,17 +6,17 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.annotations.Audited.Table;
-import org.springframework.data.annotation.Id;
 
 @Entity
 @Table(name = "developers")
@@ -24,17 +24,23 @@ public class Developer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "developer_id", insertable = false)
+    @Column(name = "developer_id")
     private Long id;
 
+    @Column(name = "name", nullable = false, length = 100)
     private String name;
+
+    @Column(name = "email", nullable = false, unique = true, length = 255)
     private String email;
 
-    @Column(name = "bio", nullable = false)
+    @Column(name = "bio", nullable = false, length = 2000)
     private String bio;
 
-    @Column(name = "phone", nullable = false, unique = true)
+    @Column(name = "phone", nullable = false, unique = true, length = 20)
     private String phoneNum;
+
+    @Column(name = "years_of_experience")
+    private Double yearsOfExperience;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
@@ -42,7 +48,7 @@ public class Developer {
         joinColumns = @JoinColumn(name = "developer_id"),
         inverseJoinColumns = @JoinColumn(name = "skill_id")
     )
-    private List<Skill> skills;
+    private List<Skill> skills = new ArrayList<>();
 
     @Column(name = "linkedin_url")
     private String linkedInURL;
@@ -58,23 +64,26 @@ public class Developer {
 
     @OneToMany(mappedBy = "developer", fetch = FetchType.LAZY)
     @JsonIgnore
-    private List<ProjectMember> projectsEnrolled;
+    private List<ProjectMember> projectsEnrolled = new ArrayList<>();
 
-    @PrePersist
-    protected void onCreate() {
-        this.createdAt = LocalDateTime.now();
-        this.updatedAt = LocalDateTime.now();
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        this.updatedAt = LocalDateTime.now();
-    }
+    public Developer() {}
 
     public Developer(String name, String email, Long id) {
         this.name = name;
         this.email = email;
         this.id = id;
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        LocalDateTime now = LocalDateTime.now();
+        this.createdAt = now;
+        this.updatedAt = now;
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.updatedAt = LocalDateTime.now();
     }
 
     public Long getId() {
@@ -117,30 +126,47 @@ public class Developer {
         this.bio = bio;
     }
 
+    public Double getYearsOfExperience() {
+        return yearsOfExperience;
+    }
+
+    public void setYearsOfExperience(Double yearsOfExperience) {
+        this.yearsOfExperience = yearsOfExperience;
+    }
+
     public List<Skill> getSkills() {
         return skills;
     }
 
-    // Is this method safe?
     public void setSkills(List<Skill> skills) {
-        if (skills == null) {
-            this.skills = skills;
+        if (this.skills == null) {
+            this.skills = new ArrayList<>();
+        } else {
+            this.skills.clear();
+        }
+        if (skills != null) {
+            this.skills.addAll(skills);
         }
     }
 
     public void addSkill(Skill skill) {
-        if (skills == null) {
-            skills = new ArrayList<>();
+        if (skill == null) {
+            return;
+        }
+        if (this.skills == null) {
+            this.skills = new ArrayList<>();
         }
         this.skills.add(skill);
     }
 
     public void addSkills(List<Skill> skills) {
-        if (skills == null) {
-            this.skills = skills;
-        } else {
-            this.skills.addAll(skills);
+        if (skills == null || skills.isEmpty()) {
+            return;
         }
+        if (this.skills == null) {
+            this.skills = new ArrayList<>();
+        }
+        this.skills.addAll(skills);
     }
 
     public String getLinkedInURL() {
@@ -159,30 +185,23 @@ public class Developer {
         this.githubInURL = githubInURL;
     }
 
-    //     public Double getYearsOfExperience() {
-    //         return yearsOfExperience;
-    //     }
-    //
-    //     public void setYearsOfExperience(Double yearsOfExperience) {
-    //         this.yearsOfExperience = yearsOfExperience;
-    //     }
-
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    //     public String getCity() {
-    //         return city;
-    //     }
-    //
-    //     public void setCity(String city) {
-    //         this.city = city;
-    //     }
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public List<ProjectMember> getProjectsEnrolled() {
+        return projectsEnrolled;
+    }
+
+    public void setProjectsEnrolled(List<ProjectMember> projectsEnrolled) {
+        this.projectsEnrolled = projectsEnrolled;
     }
 }

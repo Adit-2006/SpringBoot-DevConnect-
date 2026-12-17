@@ -1,6 +1,7 @@
 package com.devconnect.DevConnect.dto.developer;
 
 import jakarta.validation.constraints.*;
+import java.util.List;
 import org.hibernate.validator.constraints.URL;
 
 public class CreateDeveloperRequestDTO {
@@ -17,8 +18,8 @@ public class CreateDeveloperRequestDTO {
     @NotBlank(message = "Phone is required and must not be blank")
     @Size(min = 8, max = 16, message = "Phone number must be between 8 and 16 length")
     @Pattern(
-            regexp = "^\\+[1-9]\\d{6,14}$",
-            message = "Phone number must be in valid E.164 international format (e.g., +919876543210)"
+        regexp = "^\\+[1-9]\\d{6,14}$",
+        message = "Phone number must be in valid E.164 international format (e.g., +919876543210)"
     )
     private String phoneNumber;
 
@@ -32,13 +33,15 @@ public class CreateDeveloperRequestDTO {
     @URL(message = "Please enter a valid URL")
     private String linkedInUrl;
 
-    @NotNull(message = "Years of experience is required")
     @Min(value = 0, message = "Years of experience cannot be negative")
     @Max(value = 60, message = "Years of experience cannot exceed 60")
     private Double yearsOfExperience;
 
-    public CreateDeveloperRequestDTO() {}
+    private List<Long> skillIds;
 
+    private List<String> skills;
+
+    public CreateDeveloperRequestDTO() {}
 
     public String getName() {
         return name;
@@ -94,5 +97,21 @@ public class CreateDeveloperRequestDTO {
 
     public void setYearsOfExperience(Double yearsOfExperience) {
         this.yearsOfExperience = yearsOfExperience;
+    }
+
+    public List<Long> getSkillIds() {
+        return skillIds;
+    }
+
+    public void setSkillIds(List<Long> skillIds) {
+        this.skillIds = skillIds;
+    }
+
+    public List<String> getSkills() {
+        return skills;
+    }
+
+    public void setSkills(List<String> skills) {
+        this.skills = skills;
     }
 }
