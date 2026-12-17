@@ -1,7 +1,7 @@
 # DevConnect — Spring Boot Lab 01
 
 ## Group / Author
-- **Author:** Adit T Krishnadas
+- **Author:** Adit T Krishnadas Roll No. - 25bcs10402
 
 ## Tech Stack
 - Java 25, Spring Boot 4.1.2 (Web, Spring Data JPA, Validation)
@@ -126,7 +126,3 @@ A ready-to-import Postman collection is included at:
    - Verified `GET /api/v1/projects/developers/{id}` for both owner and member developer IDs, and `404 Not Found` for an unknown developer ID.
    - Verified `PUT` and `PATCH` on project (including member role update from `CONTRIBUTOR` to `LEAD`) and skill search (`spring boot` vs `Rust`).
    - Stopped and restarted the Spring Boot application against PostgreSQL and confirmed all changes persisted across restart with clean DTO JSON (no recursive entity graphs).
-
-### Incomplete / Pending Submission Steps
-- Update group member details in this `README.md` if submitting as a team.
-- Commit and push the latest changes to the remote Git repository, and confirm repository visibility for the instructor.
