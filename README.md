@@ -1,7 +1,7 @@
 # DevConnect — Spring Boot Lab 01
 
 ## Group / Author
-- **Author:** Adit T Krishnadas Roll No. - 25bcs10402
+- **Author:** Adit T Krishnadas, **Roll No.** - 25bcs10402
 
 ## Tech Stack
 - Java 25, Spring Boot 4.1.2 (Web, Spring Data JPA, Validation)
